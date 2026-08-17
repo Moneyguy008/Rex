@@ -1,0 +1,11 @@
+node_modules/
+package-lock.json
+
+# Dex++ — someone else's project, kept locally for reference only.
+out.lua
+
+# Unrelated to rex; belongs in its own repo if it's published at all.
+anticheat/
+
+# Local icon spritesheet, if you ever drop one in.
+bridge/icons.png

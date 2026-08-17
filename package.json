@@ -1,0 +1,22 @@
+{
+  "name": "rex-bridge",
+  "version": "1.0.0",
+  "description": "Local bridge and browser UI for the rex Roblox explorer",
+  "bin": {
+    "rex-bridge": "bridge/server.js"
+  },
+  "main": "bridge/server.js",
+  "scripts": {
+    "start": "node bridge/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bridge/",
+    "rex_ws.lua",
+    "README.md"
+  ],
+  "license": "MIT",
+  "private": false
+}

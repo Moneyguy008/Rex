@@ -312,6 +312,22 @@ local function reply(tbl)
     if str and socket then pcall(socket.Send, socket, str) end
 end
 
+--- Run `fn` on its own thread with errors caught and reported to the browser.
+---
+--- A bare task.spawn body is NOT covered by the pcall around the OPS dispatch:
+--- it runs later, on a different thread, where an error becomes an unhandled
+--- traceback. Tracebacks carry the chunk name and a source line, and on some
+--- executors they reach the Roblox log — where LogService.MessageOut makes
+--- them readable by any game LocalScript. Silence is the whole point.
+local function spawnGuarded(op, fn)
+    task.spawn(function()
+        local ok, err = pcall(fn)
+        if not ok then
+            reply({ op = op, err = scrub(tostring(err)) })
+        end
+    end)
+end
+
 --- Serialize one instance as a tree node. Registers it in the ref pool.
 local function nodeOf(inst)
     local okKids, kids = pcall(inst.GetChildren, inst)
@@ -363,7 +379,7 @@ function OPS.source(msg)
     local inst = refGet(msg.id)
     if not inst then return reply({ op = "source", id = msg.id, err = "gone" }) end
 
-    task.spawn(function()
+    spawnGuarded("source", function()
         local src = recoverSource(inst)
         local truncated = false
         if #src > SOURCE_CAP then
@@ -381,7 +397,7 @@ function OPS.search(msg)
     if needle == "" then return reply({ op = "search", results = {} }) end
     local byClass = msg.byClass == true
 
-    task.spawn(function()
+    spawnGuarded("search", function()
         -- One temporary strong array, scoped here and dropped before we
         -- return. getinstances() also catches nil-parented objects.
         local ok, all
