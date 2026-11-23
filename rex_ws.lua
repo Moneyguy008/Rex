@@ -1,7 +1,7 @@
 --[[==========================================================================
     rex/ws — headless explorer client. UI lives in a browser, not in Roblox.
 
-    Run bridge/server.js first, open http://127.0.0.1:8080, then execute this.
+    Run bridge/server.js first, open http://127.0.0.1:8347, then execute this.
 
     ------------------------------------------------------------------------
     Why this is the lowest-footprint build
@@ -61,7 +61,7 @@ local _identify      = identifyexecutor
 
 local Game = cloneref(game)
 
-local URL          = "ws://127.0.0.1:8080"
+local URL          = "ws://127.0.0.1:8347"
 local SEARCH_CAP   = 500
 local SOURCE_CAP   = 400000     -- bytes sent per source response
 local RETRY_DELAY  = 3

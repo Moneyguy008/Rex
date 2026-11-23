@@ -38,7 +38,7 @@ cd Rex
 node bridge/server.js
 ```
 
-Pass a port to use something other than 8080 — `node bridge/server.js 9000` —
+Pass a port to use something other than 8347 — `node bridge/server.js 9000` —
 and change `URL` at the top of `rex_ws.lua` to match.
 
 ---
@@ -113,15 +113,18 @@ your Roblox client. Do not change the binding and do not port-forward it.
 Check that `WebSocket` exists in your executor:
 
 ```lua
-print(WebSocket, pcall(WebSocket.connect, "ws://127.0.0.1:8080"))
+print(WebSocket, pcall(WebSocket.connect, "ws://127.0.0.1:8347"))
 ```
 
 **Port already in use.** A bridge is probably already running — look for another
 terminal, or an orphaned process:
 
 ```bash
-npx github:Moneyguy008/Rex 8081
+npx github:Moneyguy008/Rex 8348
 ```
+
+If you change the port, change `URL` at the top of `rex_ws.lua` to match — the
+copy on GitHub points at the default, so you will need a local copy to edit.
 
 **Properties show numeric keys.** Your executor's `getproperties` returns an
 array of names rather than a `name → value` table. Open an issue.
